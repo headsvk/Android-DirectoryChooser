@@ -1,19 +1,14 @@
 apply plugin: 'com.android.library'
 apply plugin: 'checkstyle'
 
-buildscript {
-    repositories {
-        mavenCentral()
-    }
-}
 
 dependencies {
-    implementation "androidx.appcompat:appcompat:$appcompatVersion"
-    implementation "androidx.annotation:annotation:${annotationVersion}"
-    implementation "com.google.android.material:material:${materialVersion}"
-    implementation 'com.github.frankiesardo:auto-parcel:0.3.1'
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.annotation
+    implementation libs.material
+    implementation libs.auto.parcel
 
-    annotationProcessor 'com.github.frankiesardo:auto-parcel-processor:0.3.1'
+    annotationProcessor libs.auto.parcel.processor
 
 //    testCompile 'junit:junit:4.12'
 //    testCompile 'org.mockito:mockito-all:1.9.5'
@@ -24,31 +19,31 @@ dependencies {
 }
 
 android {
-    namespace 'net.rdrei.android.dirchooser'
-    compileSdk rootProject.ext.compileSdkVersion
+    namespace = 'net.rdrei.android.dirchooser'
+    compileSdk = rootProject.ext.compileSdkVersion
 
     defaultConfig {
-    minSdkVersion 14
+    minSdk = 14
   }
 
-  lintOptions {
-    abortOnError false
+  lint {
+    abortOnError = false
   }
 
   compileOptions {
-    sourceCompatibility JavaVersion.VERSION_1_8
-    targetCompatibility JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
   }
     
     sourceSets.test.java.srcDirs = []
     buildFeatures {
-        buildConfig true
+        buildConfig = true
     }
 }
 
 checkstyle {
-  configFile project.file('../config/checkstyle/checkstyle.xml')
-  showViolations true
+  configFile = project.file('../config/checkstyle/checkstyle.xml')
+  showViolations = true
 }
 
 //apply from: 'https://raw.githubusercontent.com/robbypond/gradle-mvn-push/8f35c0555e9c71154c08dfde9397340099f8dc9f/gradle-mvn-push.gradle'
